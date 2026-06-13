@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The R Frank Printing Company | Wallingford CT Print Shop, Design, Signs & Mailings</title>
+<meta name="description" content="The R Frank Printing Company is a local, family run print shop on Center Street in Wallingford, Connecticut. Design, business cards, signs, banners, mailings and specialty printing on canvas, glass, wood, metal and more.">
+<meta name="keywords" content="printing Wallingford CT, print shop Wallingford Connecticut, business cards, signs, banners, mailings, canvas printing, R Frank Printing">
+<meta name="author" content="The R Frank Printing Company">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="The R Frank Printing Company | Wallingford CT Print Shop">
+<meta property="og:description" content="A local, family run print shop on Center Street. Design, signs, mailings and specialty printing on almost any surface.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF5EC;
+    --paper-2:#F2E9D8;
+    --paper-3:#EADFCB;
+    --ink:#1C1A17;
+    --ink-soft:#5A544A;
+    --cyan:#009FE3;
+    --magenta:#E6007E;
+    --yellow:#FFCD00;
+    --line:#D8CDB7;
+    --maxw:1180px;
+    --display:'Fraunces',Georgia,serif;
+    --body:'Archivo','Helvetica Neue',Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* subtle halftone dot texture over the paper */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:radial-gradient(var(--paper-3) 1px,transparent 1.2px);
+    background-size:7px 7px;
+    opacity:.55;
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+
+  .eyebrow{
+    font-family:var(--body);
+    font-weight:700;
+    font-size:.72rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    display:inline-flex;
+    align-items:center;
+    gap:.6em;
+  }
+  .eyebrow::before{
+    content:"";
+    width:14px;height:14px;flex:none;
+    background:
+      linear-gradient(var(--magenta),var(--magenta)) center/100% 2px no-repeat,
+      linear-gradient(var(--magenta),var(--magenta)) center/2px 100% no-repeat;
+  }
+
+  /* CMYK process bar */
+  .cmyk-bar{display:flex;height:8px;width:100%}
+  .cmyk-bar span{flex:1}
+  .cmyk-bar .c{background:var(--cyan)}
+  .cmyk-bar .m{background:var(--magenta)}
+  .cmyk-bar .y{background:var(--yellow)}
+  .cmyk-bar .k{background:var(--ink)}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,245,236,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .dots{display:flex;gap:4px}
+  .brand .dots i{width:10px;height:10px;border-radius:50%;display:block}
+  .brand .dots i:nth-child(1){background:var(--cyan)}
+  .brand .dots i:nth-child(2){background:var(--magenta)}
+  .brand .dots i:nth-child(3){background:var(--yellow)}
+  .brand .dots i:nth-child(4){background:var(--ink)}
+  .brand b{
+    font-family:var(--display);
+    font-weight:900;
+    font-size:1.18rem;
+    letter-spacing:-.01em;
+    line-height:1;
+  }
+  .brand small{display:block;font-family:var(--body);font-weight:600;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-top:3px}
+  nav.links{display:flex;align-items:center;gap:30px}
+  nav.links a{font-weight:600;font-size:.92rem;position:relative;padding:4px 0;color:var(--ink-soft);transition:color .2s}
+  nav.links a:hover{color:var(--ink)}
+  nav.links a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--magenta);transition:width .25s}
+  nav.links a:hover::after{width:100%}
+  .btn{
+    display:inline-flex;align-items:center;gap:.5em;
+    font-weight:700;font-size:.92rem;
+    padding:12px 22px;border-radius:2px;
+    background:var(--magenta);color:#fff;
+    border:2px solid var(--magenta);
+    transition:transform .15s,box-shadow .2s,background .2s;
+    cursor:pointer;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:4px 4px 0 var(--ink)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn.ghost:hover{box-shadow:4px 4px 0 var(--magenta)}
+  .nav .btn{padding:10px 18px;font-size:.85rem}
+  .menu-toggle{display:none;background:none;border:0;cursor:pointer;flex-direction:column;gap:5px;padding:6px}
+  .menu-toggle span{width:24px;height:2px;background:var(--ink);display:block;transition:.25s}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:64px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+  .hero h1{
+    font-family:var(--display);
+    font-weight:900;
+    font-size:clamp(2.6rem,5.6vw,4.5rem);
+    line-height:1.02;
+    letter-spacing:-.02em;
+    margin:18px 0 22px;
+  }
+  .hero h1 .ink-c{color:var(--cyan)}
+  .hero h1 .ink-m{color:var(--magenta)}
+  .hero h1 .ink-y{color:var(--yellow);-webkit-text-stroke:.5px var(--ink)}
+  .hero p.lede{font-size:1.12rem;color:var(--ink-soft);max-width:30ch;margin-bottom:28px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+  .proof-line{display:flex;align-items:center;gap:14px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--ink-soft)}
+  .proof-line .cmyk-bar{width:120px;border:1px solid var(--line)}
+
+  /* press proof photo frame */
+  .proof-frame{position:relative;padding:18px}
+  .proof-frame::before,.proof-frame::after{
+    content:"";position:absolute;width:26px;height:26px;
+  }
+  .proof-frame::before{top:0;left:0;border-top:2px solid var(--ink);border-left:2px solid var(--ink)}
+  .proof-frame::after{bottom:0;right:0;border-bottom:2px solid var(--ink);border-right:2px solid var(--ink)}
+  .reg{position:absolute;width:30px;height:30px;z-index:3;pointer-events:none}
+  .reg::before,.reg::after{content:"";position:absolute;background:var(--ink)}
+  .reg::before{left:50%;top:0;width:1.5px;height:100%;transform:translateX(-50%)}
+  .reg::after{top:50%;left:0;height:1.5px;width:100%;transform:translateY(-50%)}
+  .reg span{position:absolute;inset:7px;border:1.5px solid var(--ink);border-radius:50%}
+  .reg.tr{top:2px;right:2px}
+  .reg.bl{bottom:2px;left:2px}
+  .proof-photo{
+    position:relative;overflow:hidden;border-radius:2px;
+    background:linear-gradient(135deg,var(--cyan),var(--magenta) 55%,var(--yellow));
+    aspect-ratio:4/3;
+    box-shadow:10px 12px 0 rgba(28,26,23,.12);
+  }
+  .proof-photo img{width:100%;height:100%;object-fit:cover}
+  .proof-tag{
+    position:absolute;top:14px;left:14px;z-index:4;
+    background:var(--ink);color:var(--paper);
+    font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+    padding:6px 12px;
+  }
+  .proof-cap{
+    position:absolute;bottom:14px;right:14px;z-index:4;
+    background:var(--yellow);color:var(--ink);
+    font-size:.7rem;font-weight:700;
+    padding:7px 13px;max-width:60%;text-align:right;line-height:1.3;
+  }
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{background:var(--ink);color:var(--paper);overflow:hidden;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+  .marquee-track{display:flex;gap:42px;white-space:nowrap;padding:14px 0;animation:scroll 26s linear infinite;font-family:var(--display);font-weight:600;font-style:italic;font-size:1.05rem}
+  .marquee-track span{display:inline-flex;align-items:center;gap:42px}
+  .marquee-track b{color:var(--yellow);font-style:normal;font-weight:900;font-family:var(--body)}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:84px 0;position:relative}
+  .sec-head{max-width:640px;margin-bottom:46px}
+  .sec-head h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.06;letter-spacing:-.02em;margin:14px 0 12px}
+  .sec-head p{color:var(--ink-soft);font-size:1.05rem}
+
+  /* ---------- SERVICES ---------- */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
+  .svc{
+    padding:34px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:var(--paper);transition:background .25s;position:relative;
+  }
+  .svc:nth-child(3n){border-right:0}
+  .svc:nth-child(n+4){}
+  .svc:hover{background:var(--paper-2)}
+  .svc .ix{font-family:var(--display);font-weight:600;font-style:italic;font-size:.85rem;color:var(--ink-soft)}
+  .svc .swatch{width:38px;height:38px;border-radius:50%;margin:16px 0 18px;border:2px solid var(--ink)}
+  .svc h3{font-family:var(--display);font-weight:800;font-size:1.45rem;margin-bottom:10px;letter-spacing:-.01em}
+  .svc p{color:var(--ink-soft);font-size:.96rem}
+  .svc.c .swatch{background:var(--cyan)}
+  .svc.m .swatch{background:var(--magenta)}
+  .svc.y .swatch{background:var(--yellow)}
+  .svc.k .swatch{background:var(--ink)}
+  .svc.c2 .swatch{background:linear-gradient(135deg,var(--cyan),var(--magenta))}
+  .svc.c3 .swatch{background:linear-gradient(135deg,var(--magenta),var(--yellow))}
+
+  /* ---------- SUBSTRATES ---------- */
+  .substrate{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sub-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+  .sub-chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+  .chip{
+    border:1.5px solid var(--ink);background:var(--paper);
+    padding:11px 18px;border-radius:40px;font-weight:600;font-size:.95rem;
+    display:inline-flex;align-items:center;gap:9px;transition:transform .15s,background .2s,color .2s;cursor:default;
+  }
+  .chip i{width:9px;height:9px;border-radius:50%;display:block}
+  .chip:hover{transform:translateY(-3px)}
+  .chip:nth-child(7n+1) i{background:var(--cyan)}
+  .chip:nth-child(7n+2) i{background:var(--magenta)}
+  .chip:nth-child(7n+3) i{background:var(--yellow)}
+  .chip:nth-child(7n+4) i{background:var(--ink)}
+  .chip:nth-child(7n+5) i{background:var(--cyan)}
+  .chip:nth-child(7n+6) i{background:var(--magenta)}
+  .chip:nth-child(7n+7) i{background:var(--yellow)}
+  .sub-photo{position:relative}
+  .sub-photo .proof-photo{aspect-ratio:1/1;box-shadow:10px 12px 0 rgba(28,26,23,.1)}
+
+  /* ---------- GALLERY ---------- */
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .tile{
+    position:relative;border:1px solid var(--line);background:var(--paper);
+    padding:0;overflow:hidden;border-radius:2px;aspect-ratio:1/1;
+    display:flex;flex-direction:column;
+  }
+  .tile .swatchfill{flex:1;display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:700;font-size:1.05rem;font-family:var(--display)}
+  .tile.t1 .swatchfill{background:linear-gradient(160deg,var(--cyan),#0073b0)}
+  .tile.t2 .swatchfill{background:linear-gradient(160deg,var(--magenta),#a8005c)}
+  .tile.t3 .swatchfill{background:linear-gradient(160deg,var(--yellow),#d6a800);color:var(--ink)}
+  .tile.t4 .swatchfill{background:linear-gradient(160deg,#3a352e,var(--ink))}
+  .tile.t5 .swatchfill{background:linear-gradient(160deg,var(--cyan),var(--magenta))}
+  .tile.t6 .swatchfill{background:linear-gradient(160deg,var(--magenta),var(--yellow));color:var(--ink)}
+  .tile.t7 .swatchfill{background:linear-gradient(160deg,var(--yellow),var(--cyan));color:var(--ink)}
+  .tile.t8 .swatchfill{background:linear-gradient(160deg,var(--ink),var(--magenta))}
+  .tile .meta{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);padding:10px 14px;border-top:1px solid var(--line);font-family:var(--body)}
+  .gal-note{margin-top:26px;font-size:.95rem;color:var(--ink-soft);max-width:60ch}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--ink);color:var(--paper)}
+  .about::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.2px);background-size:8px 8px;pointer-events:none}
+  .about .wrap{position:relative}
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:center}
+  .about .eyebrow{color:#bdb6a8}
+  .about .eyebrow::before{background:
+      linear-gradient(var(--yellow),var(--yellow)) center/100% 2px no-repeat,
+      linear-gradient(var(--yellow),var(--yellow)) center/2px 100% no-repeat;}
+  .about h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.08;margin:14px 0 20px;letter-spacing:-.01em}
+  .about p{color:#d8d2c6;font-size:1.06rem;margin-bottom:18px;max-width:48ch}
+  .people{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+  .person{border:1px solid rgba(255,255,255,.2);padding:16px 20px;border-radius:2px;min-width:170px}
+  .person b{font-family:var(--display);font-size:1.1rem}
+  .person span{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);margin-top:4px}
+  .person a{display:block;font-size:.85rem;color:#cfc9bd;margin-top:8px}
+  .about-photo .proof-photo{aspect-ratio:4/5;box-shadow:10px 12px 0 rgba(0,0,0,.35)}
+  .about .proof-frame::before,.about .proof-frame::after{border-color:var(--yellow)}
+  .about .reg::before,.about .reg::after{background:var(--yellow)}
+  .about .reg span{border-color:var(--yellow)}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px}
+  .info-block{margin-bottom:26px}
+  .info-block h4{font-family:var(--body);font-weight:700;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+  .info-block a,.info-block p{font-family:var(--display);font-weight:600;font-size:1.2rem;line-height:1.4;display:block}
+  .info-block a:hover{color:var(--magenta)}
+  .info-block .sub{font-family:var(--body);font-weight:400;font-size:.95rem;color:var(--ink-soft);margin-top:4px}
+  .phones a{font-size:1.05rem}
+  form{border:1px solid var(--line);background:var(--paper);padding:30px;border-radius:2px}
+  form .fld{margin-bottom:16px}
+  form label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+  form input,form textarea{
+    width:100%;font-family:var(--body);font-size:1rem;color:var(--ink);
+    background:var(--paper-2);border:1.5px solid var(--line);border-radius:2px;
+    padding:12px 14px;transition:border .2s;
+  }
+  form input:focus,form textarea:focus{outline:none;border-color:var(--magenta)}
+  form textarea{resize:vertical;min-height:96px}
+  .form-note{font-size:.78rem;color:var(--ink-soft);margin-top:12px}
+
+  /* ---------- FOOTER ---------- */
+  footer.site{background:var(--paper-2);border-top:1px solid var(--line);padding:48px 0 30px}
+  .foot-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap;margin-bottom:34px}
+  .foot-brand b{font-family:var(--display);font-weight:900;font-size:1.3rem}
+  .foot-brand p{color:var(--ink-soft);font-size:.92rem;margin-top:8px;max-width:34ch}
+  .foot-links{display:flex;gap:40px;flex-wrap:wrap}
+  .foot-col h5{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px}
+  .foot-col a{display:block;font-size:.92rem;margin-bottom:8px;color:var(--ink-soft)}
+  .foot-col a:hover{color:var(--ink)}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--ink-soft)}
+  .foot-bottom .credit b{color:var(--ink)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:960px){
+    .hero-grid,.sub-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:38px}
+    .hero p.lede{max-width:none}
+    .svc-grid{grid-template-columns:1fr 1fr}
+    .svc:nth-child(3n){border-right:1px solid var(--line)}
+    .svc:nth-child(2n){border-right:0}
+    .gal-grid{grid-template-columns:repeat(2,1fr)}
+    .about-photo,.sub-photo{max-width:460px;margin:0 auto}
+  }
+  @media(max-width:720px){
+    nav.links{
+      position:fixed;inset:72px 0 auto 0;background:var(--paper);
+      flex-direction:column;align-items:stretch;gap:0;
+      border-bottom:1px solid var(--line);padding:10px 24px 20px;
+      transform:translateY(-120%);transition:transform .3s;z-index:40;
+    }
+    nav.links.open{transform:none}
+    nav.links a{padding:14px 0;border-bottom:1px solid var(--line)}
+    nav.links .btn{margin-top:14px;justify-content:center}
+    .menu-toggle{display:flex}
+    .nav-inner .btn.desk{display:none}
+  }
+  @media(max-width:560px){
+    .svc-grid{grid-template-columns:1fr}
+    .svc{border-right:1px solid var(--line)!important}
+    .gal-grid{grid-template-columns:1fr 1fr}
+    section{padding:64px 0}
+    .hero{padding:44px 0 30px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="cmyk-bar"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></div>
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand" aria-label="The R Frank Printing Company home">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>
+        <b>R Frank Printing</b>
+        <small>Wallingford, Connecticut</small>
+      </span>
+    </a>
+    <nav class="links" id="menu">
+      <a href="#services">Services</a>
+      <a href="#substrate">What We Print On</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:2032656152" class="btn">Call 203.265.6152</a>
+    </nav>
+    <a href="#contact" class="btn desk" style="margin-left:18px">Start a project</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">A local print shop on Center Street</span>
+      <h1>Wallingford's shop for <span class="ink-c">design</span>, <span class="ink-m">signs</span> and <span class="ink-y">everything</span> in between.</h1>
+      <p class="lede">We design, print and finish business cards, mailings, banners and specialty pieces right here in town. Real people, real presses, work you can hold.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn">Start a project</a>
+        <a href="#gallery" class="btn ghost">See the gallery</a>
+      </div>
+      <div class="proof-line">
+        <span>Press ready</span>
+        <span class="cmyk-bar"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></span>
+        <span>since the very first proof</span>
+      </div>
+    </div>
+    <div class="reveal proof-frame">
+      <span class="reg tr" aria-hidden="true"><span></span></span>
+      <span class="reg bl" aria-hidden="true"><span></span></span>
+      <div class="proof-photo">
+        <span class="proof-tag">Proof</span>
+        <img src="https://img1.wsimg.com/isteam/ip/dbb1bb1d-1b79-47d1-91c8-c30dac09faac/IMG_2886.jpg/:/rs=h:900,cg:true"
+             alt="The newest wide format printing machine at The R Frank Printing Company"
+             loading="eager"
+             onerror="this.style.display='none'">
+        <span class="proof-cap">Our newest machine, more ways to print than ever</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>
+      Business Cards <b>+</b> Banners <b>+</b> Mailings <b>+</b> Lawn Signs <b>+</b> Canvas <b>+</b> Booklets <b>+</b> Coasters <b>+</b> Cutting Boards <b>+</b> Posters <b>+</b>
+    </span>
+    <span>
+      Business Cards <b>+</b> Banners <b>+</b> Mailings <b>+</b> Lawn Signs <b>+</b> Canvas <b>+</b> Booklets <b>+</b> Coasters <b>+</b> Cutting Boards <b>+</b> Posters <b>+</b>
+    </span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">What we do</span>
+      <h2>From a quick stack of cards to a full storefront sign.</h2>
+      <p>Everything starts with one conversation. Tell us what you need and we will take it from the first idea to the finished piece.</p>
+    </div>
+    <div class="svc-grid reveal">
+      <div class="svc c">
+        <span class="ix">01 / Design</span>
+        <span class="swatch"></span>
+        <h3>In house design</h3>
+        <p>Not sure where to start? We will help shape your logo, layout and look so the finished piece feels exactly the way you pictured it.</p>
+      </div>
+      <div class="svc m">
+        <span class="ix">02 / Print</span>
+        <span class="swatch"></span>
+        <h3>Everyday printing</h3>
+        <p>Business cards, booklets, flyers, postcards and brochures, printed clean and ready when you need them.</p>
+      </div>
+      <div class="svc y">
+        <span class="ix">03 / Large format</span>
+        <span class="swatch"></span>
+        <h3>Big and bold</h3>
+        <p>Banners, posters and oversized graphics that get noticed from clear across the street.</p>
+      </div>
+      <div class="svc k">
+        <span class="ix">04 / Signs</span>
+        <span class="swatch"></span>
+        <h3>Signs that last</h3>
+        <p>Lawn signs, A frames and storefront signage built to hold up to a Connecticut winter and a summer sun.</p>
+      </div>
+      <div class="svc c2">
+        <span class="ix">05 / Mailings</span>
+        <span class="swatch"></span>
+        <h3>Done for you mailings</h3>
+        <p>We handle the design, the printing and the mailing, so your newsletters and postcards land in mailboxes without the headache.</p>
+      </div>
+      <div class="svc c3">
+        <span class="ix">06 / Specialty</span>
+        <span class="swatch"></span>
+        <h3>The fun stuff</h3>
+        <p>Canvas prints, ceramic coasters and glass cutting boards that make great gifts and standout promos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSTRATES -->
+<section class="substrate" id="substrate">
+  <div class="wrap sub-grid">
+    <div class="reveal">
+      <span class="eyebrow">If you can picture it</span>
+      <h2 style="font-family:var(--display);font-weight:800;font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.06;letter-spacing:-.02em;margin:14px 0 14px">We print on almost anything.</h2>
+      <p style="color:var(--ink-soft);font-size:1.05rem;margin-bottom:20px">Most shops stick to paper. Our newest machine lets us print sharp, full color graphics across surfaces you would not expect. Bring us the idea and we will figure out the rest.</p>
+      <div class="sub-chips">
+        <span class="chip"><i></i>Paper</span>
+        <span class="chip"><i></i>Canvas</span>
+        <span class="chip"><i></i>Glass</span>
+        <span class="chip"><i></i>Wood</span>
+        <span class="chip"><i></i>Foam core</span>
+        <span class="chip"><i></i>Metal</span>
+        <span class="chip"><i></i>Acrylic</span>
+      </div>
+    </div>
+    <div class="reveal sub-photo proof-frame">
+      <span class="reg tr" aria-hidden="true"><span></span></span>
+      <span class="reg bl" aria-hidden="true"><span></span></span>
+      <div class="proof-photo">
+        <span class="proof-tag">In the shop</span>
+        <img src="https://img1.wsimg.com/isteam/stock/2652/:/cr=t:0%25,l:16.88%25,w:66.24%25,h:100%25/rs=w:700,h:700,cg:true"
+             alt="A range of printed products from The R Frank Printing Company"
+             loading="lazy"
+             onerror="this.style.display='none'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Newest products</span>
+      <h2>A few things rolling off the machine lately.</h2>
+      <p>Canvas, ceramic coasters, lawn signs, A frames and glass cutting boards, all made right here. Stop by to see the full range in person.</p>
+    </div>
+    <div class="gal-grid reveal">
+      <div class="tile t1"><div class="swatchfill">Canvas Prints</div><div class="meta">Photos & art on canvas</div></div>
+      <div class="tile t2"><div class="swatchfill">Ceramic Coasters</div><div class="meta">Custom sets & gifts</div></div>
+      <div class="tile t3"><div class="swatchfill">Lawn Signs</div><div class="meta">Yards, events, real estate</div></div>
+      <div class="tile t4"><div class="swatchfill">A Frames</div><div class="meta">Sidewalk & storefront</div></div>
+      <div class="tile t5"><div class="swatchfill">Glass Cutting Boards</div><div class="meta">Kitchen keepsakes</div></div>
+      <div class="tile t6"><div class="swatchfill">Business Cards</div><div class="meta">First impressions</div></div>
+      <div class="tile t7"><div class="swatchfill">Banners</div><div class="meta">Grand openings & more</div></div>
+      <div class="tile t8"><div class="swatchfill">Mailings</div><div class="meta">Newsletters & postcards</div></div>
+    </div>
+    <p class="gal-note">Not shown here but very much on the menu: we also produce on wood, foam core, metal and acrylic. Have something unusual in mind? That is usually our favorite kind of job.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="reveal about-photo proof-frame">
+      <span class="reg tr" aria-hidden="true"><span></span></span>
+      <span class="reg bl" aria-hidden="true"><span></span></span>
+      <div class="proof-photo">
+        <span class="proof-tag">Center Street</span>
+        <img src="https://img1.wsimg.com/isteam/stock/97552/:/rs=w:700,h:875,cg:true,m"
+             alt="The R Frank Printing Company design work"
+             loading="lazy"
+             onerror="this.style.display='none'">
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Who we are</span>
+      <h2>A small family shop in the heart of Wallingford.</h2>
+      <p>The R Frank Printing Company sits right on Center Street, where Richard and Jennifer handle every job personally. From the first design proof to the final print, you are working with the same people the whole way through.</p>
+      <p>When you call, you reach the folks actually running the press. No call center, no runaround, just neighbors helping neighbors get great printing.</p>
+      <div class="people">
+        <div class="person">
+          <b>Richard Frank</b>
+          <span>Owner & Press</span>
+          <a href="mailto:richard.frank@rfrankprinting.com">richard.frank@rfrankprinting.com</a>
+        </div>
+        <div class="person">
+          <b>Jennifer Hotham</b>
+          <span>Design & Front Desk</span>
+          <a href="mailto:jennifer_hotham@rfrankprinting.com">jennifer_hotham@rfrankprinting.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Let us print something</span>
+      <h2>Stop in, call, or drop us a line.</h2>
+      <p>We love our customers, so feel free to visit during normal business hours. The fastest way to get a quote is a quick call or a quick message.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="info-block">
+          <h4>Visit the shop</h4>
+          <a href="https://maps.google.com/?q=184+Center+Street+Wallingford+CT+06492" target="_blank" rel="noopener">184 Center Street<br>Wallingford, Connecticut 06492</a>
+          <p class="sub">Get directions on Google Maps</p>
+        </div>
+        <div class="info-block phones">
+          <h4>Call or text</h4>
+          <a href="tel:2032656152">Office &nbsp;203.265.6152</a>
+          <a href="tel:4752021330">Jenn &nbsp;475.202.1330</a>
+          <a href="tel:2036230943">Richard &nbsp;203.623.0943</a>
+        </div>
+        <div class="info-block">
+          <h4>Email</h4>
+          <a href="mailto:richard.frank@rfrankprinting.com">richard.frank@rfrankprinting.com</a>
+          <a href="mailto:jennifer_hotham@rfrankprinting.com">jennifer_hotham@rfrankprinting.com</a>
+        </div>
+        <div class="info-block">
+          <h4>Hours</h4>
+          <p>Open during normal business hours</p>
+          <p class="sub">Today, 10:00 am to 6:00 pm. A quick call is the surest way to confirm before you head over.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <form onsubmit="return mockSubmit(event)">
+          <div class="fld">
+            <label for="n">Name</label>
+            <input id="n" type="text" placeholder="Your name" required>
+          </div>
+          <div class="fld">
+            <label for="e">Email</label>
+            <input id="e" type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="fld">
+            <label for="ph">Phone</label>
+            <input id="ph" type="tel" placeholder="Best number to reach you">
+          </div>
+          <div class="fld">
+            <label for="msg">What can we print for you?</label>
+            <textarea id="msg" placeholder="Tell us a little about the project, quantity, and when you need it."></textarea>
+          </div>
+          <button type="submit" class="btn" style="width:100%;justify-content:center">Send it over</button>
+          <p class="form-note" id="formNote">This is a preview form. On the live site it will send straight to the shop.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="dots" style="display:inline-flex;gap:4px;margin-bottom:10px" aria-hidden="true">
+          <i style="width:10px;height:10px;border-radius:50%;background:var(--cyan)"></i>
+          <i style="width:10px;height:10px;border-radius:50%;background:var(--magenta)"></i>
+          <i style="width:10px;height:10px;border-radius:50%;background:var(--yellow)"></i>
+          <i style="width:10px;height:10px;border-radius:50%;background:var(--ink)"></i>
+        </span>
+        <b>The R Frank Printing Company</b>
+        <p>A small local print shop on Center Street in Wallingford, Connecticut. Design, signs, mailings and just about anything you can print.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h5>Explore</h5>
+          <a href="#services">Services</a>
+          <a href="#substrate">What We Print On</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#about">About</a>
+        </div>
+        <div class="foot-col">
+          <h5>Get in touch</h5>
+          <a href="tel:2032656152">203.265.6152</a>
+          <a href="mailto:richard.frank@rfrankprinting.com">Email Richard</a>
+          <a href="mailto:jennifer_hotham@rfrankprinting.com">Email Jenn</a>
+          <a href="https://maps.google.com/?q=184+Center+Street+Wallingford+CT+06492" target="_blank" rel="noopener">Directions</a>
+        </div>
+      </div>
+    </div>
+    <div class="cmyk-bar" style="margin-bottom:22px"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></div>
+    <div class="foot-bottom">
+      <span>Copyright © 2026 The R Frank Printing Company. All rights reserved.</span>
+      <span class="credit">Website built by <b>QuickFlip Digital</b></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const toggle=document.getElementById('menuToggle');
+  const menu=document.getElementById('menu');
+  toggle.addEventListener('click',()=>{
+    const open=menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open);
+  });
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');
+  }));
+
+  // Scroll reveal
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Mock form
+  function mockSubmit(ev){
+    ev.preventDefault();
+    const note=document.getElementById('formNote');
+    note.textContent='Thanks! On the live site this would go straight to Richard and Jenn. They will get back to you shortly.';
+    note.style.color='var(--magenta)';
+    ev.target.querySelector('button').textContent='Message ready';
+    return false;
+  }
+</script>
+</body>
+</html>
