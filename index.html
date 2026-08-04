@@ -14,7 +14,7 @@
 <meta property="og:locale" content="en_US">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#FAF5EC;
@@ -27,7 +27,7 @@
     --yellow:#FFCD00;
     --line:#D8CDB7;
     --maxw:1180px;
-    --display:'Fraunces',Georgia,serif;
+    --display:'Archivo','Helvetica Neue',Arial,sans-serif;
     --body:'Archivo','Helvetica Neue',Arial,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -279,6 +279,15 @@
   .info-block a,.info-block p{font-family:var(--display);font-weight:600;font-size:1.2rem;line-height:1.4;display:block}
   .info-block a:hover{color:var(--magenta)}
   .info-block .sub{font-family:var(--body);font-weight:400;font-size:.95rem;color:var(--ink-soft);margin-top:4px}
+  .hours-list{list-style:none;margin-top:2px}
+  .hours-list li{
+    display:flex;justify-content:space-between;gap:18px;
+    font-family:var(--body);font-weight:600;font-size:.98rem;
+    padding:6px 0;border-bottom:1px solid var(--line);
+  }
+  .hours-list li:last-child{border-bottom:0}
+  .hours-list li span:first-child{color:var(--ink-soft);font-weight:600}
+  .hours-list li span:last-child{font-weight:700}
   .phones a{font-size:1.05rem}
   form{border:1px solid var(--line);background:var(--paper);padding:30px;border-radius:2px}
   form .fld{margin-bottom:16px}
@@ -365,7 +374,6 @@
       <a href="#contact">Contact</a>
       <a href="tel:2032656152" class="btn">Call 203.265.6152</a>
     </nav>
-    <a href="#contact" class="btn desk" style="margin-left:18px">Start a project</a>
     <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -393,12 +401,12 @@
       <span class="reg tr" aria-hidden="true"><span></span></span>
       <span class="reg bl" aria-hidden="true"><span></span></span>
       <div class="proof-photo">
-        <span class="proof-tag">Proof</span>
-        <img src="https://img1.wsimg.com/isteam/ip/dbb1bb1d-1b79-47d1-91c8-c30dac09faac/IMG_2886.jpg/:/rs=h:900,cg:true"
-             alt="The newest wide format printing machine at The R Frank Printing Company"
+        <span class="proof-tag">184 Center St</span>
+        <img src="storefront.jpg"
+             alt="The R Frank Printing Company storefront on Center Street, Wallingford, CT"
              loading="eager"
              onerror="this.style.display='none'">
-        <span class="proof-cap">Our newest machine, more ways to print than ever</span>
+        <span class="proof-cap">Right on Center Street, Wallingford</span>
       </div>
     </div>
   </div>
@@ -441,7 +449,7 @@
         <span class="ix">03 / Large format</span>
         <span class="swatch"></span>
         <h3>Big and bold</h3>
-        <p>Banners, posters and oversized graphics that get noticed from clear across the street.</p>
+        <p>Banners, posters and oversized graphics that get noticed from across the street.</p>
       </div>
       <div class="svc k">
         <span class="ix">04 / Signs</span>
@@ -480,6 +488,7 @@
         <span class="chip"><i></i>Foam core</span>
         <span class="chip"><i></i>Metal</span>
         <span class="chip"><i></i>Acrylic</span>
+        <span class="chip"><i></i>Coroplast</span>
       </div>
     </div>
     <div class="reveal sub-photo proof-frame">
@@ -514,7 +523,7 @@
       <div class="tile t7"><div class="swatchfill">Banners</div><div class="meta">Grand openings & more</div></div>
       <div class="tile t8"><div class="swatchfill">Mailings</div><div class="meta">Newsletters & postcards</div></div>
     </div>
-    <p class="gal-note">Not shown here but very much on the menu: we also produce on wood, foam core, metal and acrylic. Have something unusual in mind? That is usually our favorite kind of job.</p>
+    <p class="gal-note">Not shown here but very much on the menu: we also produce on wood, foam core, metal, acrylic and coroplast. Have something unusual in mind? That is usually our favorite kind of job.</p>
   </div>
 </section>
 
@@ -540,12 +549,12 @@
       <div class="people">
         <div class="person">
           <b>Richard Frank</b>
-          <span>Owner & Press</span>
+          <span>Sole Proprietor</span>
           <a href="mailto:richard.frank@rfrankprinting.com">richard.frank@rfrankprinting.com</a>
         </div>
         <div class="person">
           <b>Jennifer Hotham</b>
-          <span>Design & Front Desk</span>
+          <span>Production Manager</span>
           <a href="mailto:jennifer_hotham@rfrankprinting.com">jennifer_hotham@rfrankprinting.com</a>
         </div>
       </div>
@@ -581,8 +590,16 @@
         </div>
         <div class="info-block">
           <h4>Hours</h4>
-          <p>Open during normal business hours</p>
-          <p class="sub">Today, 10:00 am to 6:00 pm. A quick call is the surest way to confirm before you head over.</p>
+          <ul class="hours-list">
+            <li><span>Monday</span><span>10:00 am &ndash; 6:00 pm</span></li>
+            <li><span>Tuesday</span><span>10:00 am &ndash; 6:00 pm</span></li>
+            <li><span>Wednesday</span><span>10:00 am &ndash; 6:00 pm</span></li>
+            <li><span>Thursday</span><span>10:00 am &ndash; 6:00 pm</span></li>
+            <li><span>Friday</span><span>10:00 am &ndash; 5:00 pm</span></li>
+            <li><span>Saturday</span><span>10:00 am &ndash; 1:00 pm</span></li>
+            <li><span>Sunday</span><span>Closed</span></li>
+          </ul>
+          <p class="sub">A quick call is the surest way to confirm before you head over.</p>
         </div>
       </div>
       <div class="reveal">
