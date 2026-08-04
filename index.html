@@ -232,6 +232,11 @@
   .sub-photo{position:relative}
   .sub-photo .proof-photo{aspect-ratio:1/1;box-shadow:10px 12px 0 rgba(28,26,23,.1)}
 
+  /* ---------- PROCESS TRIO ---------- */
+  .trio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .trio-grid .proof-photo{aspect-ratio:4/3;box-shadow:8px 10px 0 rgba(28,26,23,.1)}
+  @media(max-width:720px){.trio-grid{grid-template-columns:1fr}}
+
   /* ---------- GALLERY ---------- */
   .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   .tile{
@@ -496,8 +501,8 @@
       <span class="reg bl" aria-hidden="true"><span></span></span>
       <div class="proof-photo">
         <span class="proof-tag">In the shop</span>
-        <img src="https://img1.wsimg.com/isteam/stock/2652/:/cr=t:0%25,l:16.88%25,w:66.24%25,h:100%25/rs=w:700,h:700,cg:true"
-             alt="A range of printed products from The R Frank Printing Company"
+        <img src="brochures.jpg"
+             alt="Stacks of finished printed brochures and booklets from The R Frank Printing Company"
              loading="lazy"
              onerror="this.style.display='none'">
       </div>
@@ -527,6 +532,52 @@
   </div>
 </section>
 
+<!-- PROCESS TRIO -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Behind the counter</span>
+      <h2>A peek at how it comes together.</h2>
+      <p>From press to bindery to the final color check, every job passes through a few careful hands before it is ready to go.</p>
+    </div>
+    <div class="trio-grid reveal">
+      <div class="proof-frame">
+        <span class="reg tr" aria-hidden="true"><span></span></span>
+        <span class="reg bl" aria-hidden="true"><span></span></span>
+        <div class="proof-photo">
+          <span class="proof-tag">Fresh off the press</span>
+          <img src="press-proof.jpg"
+               alt="A freshly printed piece coming off the press at The R Frank Printing Company"
+               loading="lazy"
+               onerror="this.style.display='none'">
+        </div>
+      </div>
+      <div class="proof-frame">
+        <span class="reg tr" aria-hidden="true"><span></span></span>
+        <span class="reg bl" aria-hidden="true"><span></span></span>
+        <div class="proof-photo">
+          <span class="proof-tag">Folding & finishing</span>
+          <img src="bindery.jpg"
+               alt="Folding and finishing a printed booklet by hand"
+               loading="lazy"
+               onerror="this.style.display='none'">
+        </div>
+      </div>
+      <div class="proof-frame">
+        <span class="reg tr" aria-hidden="true"><span></span></span>
+        <span class="reg bl" aria-hidden="true"><span></span></span>
+        <div class="proof-photo">
+          <span class="proof-tag">Color matched to spec</span>
+          <img src="pantone-fan.jpg"
+               alt="Checking a Pantone color match for a print job"
+               loading="lazy"
+               onerror="this.style.display='none'">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ABOUT -->
 <section class="about" id="about">
   <div class="wrap about-grid">
@@ -534,9 +585,9 @@
       <span class="reg tr" aria-hidden="true"><span></span></span>
       <span class="reg bl" aria-hidden="true"><span></span></span>
       <div class="proof-photo">
-        <span class="proof-tag">Center Street</span>
-        <img src="https://img1.wsimg.com/isteam/stock/97552/:/rs=w:700,h:875,cg:true,m"
-             alt="The R Frank Printing Company design work"
+        <span class="proof-tag">Checked twice</span>
+        <img src="color-match.jpg"
+             alt="Checking a color proof against a Pantone swatch at The R Frank Printing Company"
              loading="lazy"
              onerror="this.style.display='none'">
       </div>
