@@ -26,6 +26,7 @@
     --magenta:#E6007E;
     --yellow:#FFCD00;
     --line:#D8CDB7;
+    --grey:#D7D7D7;
     --maxw:1180px;
     --display:'Archivo','Helvetica Neue',Arial,sans-serif;
     --body:'Archivo','Helvetica Neue',Arial,sans-serif;
@@ -40,12 +41,11 @@
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
-  /* subtle halftone dot texture over the paper */
+  /* subtle diagonal line texture over the paper */
   body::before{
     content:"";
     position:fixed;inset:0;
-    background-image:radial-gradient(var(--paper-3) 1px,transparent 1.2px);
-    background-size:7px 7px;
+    background-image:repeating-linear-gradient(45deg, var(--grey) 0, var(--grey) 1px, transparent 1px, transparent 9px);
     opacity:.55;
     pointer-events:none;
     z-index:0;
@@ -229,6 +229,7 @@
   .chip:nth-child(7n+5) i{background:var(--cyan)}
   .chip:nth-child(7n+6) i{background:var(--magenta)}
   .chip:nth-child(7n+7) i{background:var(--yellow)}
+  .chip:nth-child(8) i{background:var(--ink)}
   .sub-photo{position:relative}
   .sub-photo .proof-photo{aspect-ratio:1/1;box-shadow:10px 12px 0 rgba(28,26,23,.1)}
 
@@ -273,6 +274,7 @@
   .person span{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);margin-top:4px}
   .person a{display:block;font-size:.85rem;color:#cfc9bd;margin-top:8px}
   .about-photo .proof-photo{aspect-ratio:4/5;box-shadow:10px 12px 0 rgba(0,0,0,.35)}
+  .about-photo .proof-photo img{transform:rotate(180deg)}
   .about .proof-frame::before,.about .proof-frame::after{border-color:var(--yellow)}
   .about .reg::before,.about .reg::after{background:var(--yellow)}
   .about .reg span{border-color:var(--yellow)}
@@ -515,7 +517,7 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">Newest products</span>
-      <h2>A few things rolling off the machine lately.</h2>
+      <h2>A few jobs rolling off the machine recently.</h2>
       <p>Canvas, ceramic coasters, lawn signs, A frames and glass cutting boards, all made right here. Stop by to see the full range in person.</p>
     </div>
     <div class="gal-grid reveal">
@@ -528,7 +530,7 @@
       <div class="tile t7"><div class="swatchfill">Banners</div><div class="meta">Grand openings & more</div></div>
       <div class="tile t8"><div class="swatchfill">Mailings</div><div class="meta">Newsletters & postcards</div></div>
     </div>
-    <p class="gal-note">Not shown here but very much on the menu: we also produce on wood, foam core, metal, acrylic and coroplast. Have something unusual in mind? That is usually our favorite kind of job.</p>
+    <p class="gal-note">Not shown here but very much on the menu: we also produce on wood, foam core, metal, acrylic and coroplast, and if you have something unusual in mind, that is usually our favorite kind of job.</p>
   </div>
 </section>
 
@@ -594,7 +596,7 @@
     </div>
     <div class="reveal">
       <span class="eyebrow">Who we are</span>
-      <h2>A small family shop in the heart of Wallingford.</h2>
+      <h2>A small local shop in the heart of Wallingford.</h2>
       <p>The R Frank Printing Company sits right on Center Street, where Richard and Jennifer handle every job personally. From the first design proof to the final print, you are working with the same people the whole way through.</p>
       <p>When you call, you reach the folks actually running the press. No call center, no runaround, just neighbors helping neighbors get great printing.</p>
       <div class="people">
@@ -647,7 +649,7 @@
             <li><span>Wednesday</span><span>10:00 am &ndash; 6:00 pm</span></li>
             <li><span>Thursday</span><span>10:00 am &ndash; 6:00 pm</span></li>
             <li><span>Friday</span><span>10:00 am &ndash; 5:00 pm</span></li>
-            <li><span>Saturday</span><span>10:00 am &ndash; 1:00 pm</span></li>
+            <li><span>Saturday</span><span>By appointment only</span></li>
             <li><span>Sunday</span><span>Closed</span></li>
           </ul>
           <p class="sub">A quick call is the surest way to confirm before you head over.</p>
